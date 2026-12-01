@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northeast States Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pine:#1E3A2F; --pine-soft:#40594C; --paper:#EFF5F1; --card:#FFFFFF;
+  --poppy:#E8743B; --poppy-deep:#C85A24; --sky:#BFD9CD;
+  --ok:#2F8F5B; --ok-bg:#E3F2E9; --no:#C8503C; --no-bg:#F9E8E4;
+  --line:#D5E2DA; --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Nunito',system-ui,sans-serif;color:var(--pine);
+  background:var(--paper);
+  background-image:radial-gradient(circle at 85% 8%, #FBE9DC 0%, transparent 34%),
+                   radial-gradient(circle at 8% 95%, #E2EFE8 0%, transparent 40%);
+  min-height:100vh;min-height:100dvh;padding:6px 10px 12px;
+}
+.wrap{max-width:680px;margin:0 auto}
+header{text-align:center;margin-bottom:2px;padding:0 64px}
+.kicker{display:none}
+h1{font-family:'Baloo 2',cursive;font-size:clamp(1.15rem,3.6vw,1.45rem);line-height:1.05;letter-spacing:-.01em}
+.tabs{display:flex;gap:7px;justify-content:center;margin:6px 0 6px;flex-wrap:wrap}
+.tab{
+  font:inherit;font-weight:800;font-size:.92rem;color:var(--pine-soft);
+  background:var(--card);border:2px solid var(--line);border-radius:999px;
+  padding:7px 16px;cursor:pointer;transition:transform .12s,background .12s,color .12s;
+}
+.tab:hover{transform:translateY(-1px)}
+.tab[aria-selected="true"]{background:var(--pine);border-color:var(--pine);color:#fff}
+#home{position:fixed;top:8px;left:10px;z-index:15;font-weight:800;font-size:.78rem;color:var(--pine-soft);text-decoration:none;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:5px 11px}
+.tab:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--poppy);outline-offset:2px}
+.card{
+  background:var(--card);border-radius:var(--radius);
+  box-shadow:0 8px 26px rgba(30,58,47,.10),0 1px 0 rgba(30,58,47,.05);
+  padding:8px 12px 10px;
+}
+.scorebar{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-weight:800;font-size:.8rem}
+.chip{background:var(--paper);border-radius:999px;padding:5px 13px}
+.chip .n{color:var(--poppy-deep)}
+.prompt{font-family:'Baloo 2',cursive;font-size:clamp(1.05rem,3.5vw,1.3rem);text-align:center;margin:2px 0 6px;min-height:1.3em}
+.prompt .word{color:var(--poppy-deep)}
+.mapbox{display:flex;justify-content:center}
+svg#map{height:min(300px,34dvh);width:auto;max-width:92vw}
+.st{fill:#E7F0EA;stroke:var(--pine);stroke-width:2.5;transition:fill .15s}
+.st.hl{fill:var(--poppy)}
+.st.dim{opacity:.45}
+.mode-find .st,.mode-find .assist{cursor:pointer}
+.assist{fill:none;stroke:transparent;stroke-width:12;pointer-events:stroke}
+body{touch-action:manipulation}
+.mode-find .st:hover{fill:var(--sky)}
+.st.flash-ok{fill:var(--ok)}
+.st.flash-no{fill:var(--no)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.choice{
+  font:inherit;font-weight:800;font-size:1rem;color:var(--pine);
+  background:var(--paper);border:2px solid var(--line);border-radius:14px;
+  padding:10px 8px;cursor:pointer;transition:transform .1s,background .12s;
+}
+.choice:hover{transform:translateY(-1px);background:var(--sky)}
+@media (max-height:740px){svg#map{height:min(240px,30dvh)}.choice{padding:8px 8px;font-size:.92rem}h1{font-size:1.1rem}}
+.choice.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.choice.no{background:var(--no-bg);border-color:var(--no);color:var(--no)}
+.choice:disabled{cursor:default}
+.spellrow{display:flex;gap:10px;margin-top:8px}
+input#spell{
+  flex:1;font:inherit;font-weight:700;font-size:1.15rem;color:var(--pine);
+  border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--paper);
+}
+.btn{
+  font:inherit;font-weight:800;color:#fff;background:var(--poppy);border:none;
+  border-radius:14px;padding:12px 22px;cursor:pointer;transition:transform .1s,background .12s;
+}
+.btn:hover{background:var(--poppy-deep);transform:translateY(-1px)}
+.btn.ghost{background:var(--pine)}
+.letters{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:6px;min-height:0}
+.lt{
+  font-family:'Baloo 2',cursive;font-weight:700;font-size:1.15rem;width:30px;height:34px;
+  display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--paper);
+}
+.lt.ok{background:var(--ok-bg);color:var(--ok)}
+.lt.no{background:var(--no-bg);color:var(--no)}
+.lt.sp{background:transparent;width:12px}
+.feedback{text-align:center;font-weight:800;margin-top:6px;min-height:1.2em;font-size:.92rem}
+.feedback.good{color:var(--ok)} .feedback.bad{color:var(--no)}
+.next-row{display:flex;justify-content:center;margin-top:8px}
+.hidden{display:none !important}
+.summary{text-align:center}
+.summary h2{font-family:'Baloo 2',cursive;font-size:1.7rem;margin-bottom:6px}
+.summary .big{font-family:'Baloo 2',cursive;font-size:3rem;color:var(--poppy-deep);line-height:1}
+.missed{margin:14px auto 4px;max-width:400px;text-align:left;background:var(--paper);border-radius:14px;padding:12px 16px;font-weight:600}
+.missed b{color:var(--poppy-deep)}
+footer{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+@media (max-width:430px){.choices{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a id="home" href="index.html" aria-label="Back to arcade">◀ Arcade</a>
+<div class="wrap">
+  <header>
+    <div class="kicker">Trail Quiz &bull; 13 States</div>
+    <h1>Northeast States</h1>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Quiz mode">
+    <button class="tab" role="tab" aria-selected="true" data-mode="find">1 &bull; Find it</button>
+    <button class="tab" role="tab" aria-selected="false" data-mode="capital">2 &bull; Capitals</button>
+    <button class="tab" role="tab" aria-selected="false" data-mode="spell">3 &bull; Spelling</button>
+  </div>
+
+  <div class="card" id="card">
+    <div class="scorebar">
+      <span class="chip">Question <span class="n" id="qnum">1</span> / <span id="qtot">13</span></span>
+      <span class="chip">Score <span class="n" id="score">0</span></span>
+    </div>
+
+    <div id="quiz-area">
+      <p class="prompt" id="prompt"></p>
+      <div class="mapbox" id="mapbox">
+        <svg id="map" viewBox="0 0 366 308" role="img" aria-label="Map of the western United States">
+<path class="st" data-state="Maine" d="M262.5,159.4 L259.4,156.9 L259.8,153.5 L255.7,149.4 L252.7,80.6 L263.9,75.8 L262.1,73.3 L266.3,67.9 L270.8,65.4 L269.9,63.3 L274.0,60.0 L272.8,53.9 L275.3,44.7 L279.3,41.6 L280.9,31.8 L300.9,4.9 L305.6,6.0 L305.9,12.6 L309.3,14.9 L317.7,11.0 L323.0,11.0 L326.7,8.5 L334.0,14.1 L338.3,18.7 L338.5,58.1 L338.0,67.5 L346.9,70.0 L345.7,74.1 L347.9,77.9 L346.1,81.4 L349.8,86.8 L354.6,85.6 L359.3,98.1 L353.9,103.7 L350.8,101.6 L348.2,105.4 L344.5,104.5 L344.1,107.7 L339.3,107.3 L331.6,114.8 L329.7,109.6 L327.0,109.3 L328.3,114.8 L322.3,117.5 L320.9,113.1 L318.0,115.4 L311.3,115.4 L311.2,110.2 L307.2,111.4 L307.9,115.0 L304.2,122.7 L304.9,124.8 L300.1,129.1 L295.3,127.5 L292.4,131.9 L288.4,132.5 L285.1,136.2 L281.2,135.4 L280.0,131.6 L274.2,137.7 L275.7,141.6 L271.5,142.9 L271.2,146.2 L266.3,150.2Z"/>
+<path class="st" data-state="New Hampshire" d="M252.7,80.6 L255.7,149.4 L259.8,153.5 L259.4,156.9 L262.5,159.4 L259.5,166.0 L256.9,165.4 L250.0,168.9 L247.1,172.1 L216.9,171.0 L214.7,168.3 L214.9,163.1 L217.2,161.2 L216.9,156.2 L218.9,141.4 L223.5,134.4 L225.8,126.6 L228.0,123.7 L227.9,115.0 L236.6,111.8 L240.9,105.8 L238.4,100.0 L242.0,94.3 L241.7,90.8 L245.4,81.8 L251.4,82.7Z"/>
+<path class="st" data-state="Vermont" d="M241.7,90.8 L242.0,94.3 L238.4,100.0 L240.9,105.8 L236.6,111.8 L227.9,115.0 L228.0,123.7 L225.8,126.6 L223.5,134.4 L218.9,141.4 L216.9,156.2 L217.2,161.2 L214.9,163.1 L214.7,168.3 L216.9,171.0 L195.9,170.4 L195.6,167.3 L196.4,143.1 L192.3,137.3 L193.7,134.4 L191.4,124.8 L194.4,117.7 L195.1,111.0 L192.7,104.6 L194.1,98.1 L193.9,90.8 L220.8,91.2Z"/>
+<path class="st" data-state="Massachusetts" d="M256.9,165.4 L259.5,166.0 L260.5,172.1 L259.4,177.1 L255.2,181.7 L255.1,187.1 L260.8,187.9 L264.2,193.5 L263.6,197.9 L266.5,199.0 L266.8,203.1 L274.0,206.5 L282.4,203.3 L280.6,208.1 L268.2,212.3 L263.6,212.5 L260.9,209.2 L256.7,210.2 L256.5,212.7 L251.7,214.2 L249.7,207.9 L246.3,204.2 L244.8,196.0 L234.0,196.3 L234.0,195.8 L190.2,194.8 L189.6,193.5 L195.9,170.4 L247.1,172.1 L250.0,168.9Z"/>
+<path class="st" data-state="Connecticut" d="M201.4,195.2 L234.0,195.8 L234.0,217.1 L232.5,220.4 L230.2,219.8 L218.8,222.5 L205.3,221.7 L199.4,226.5 L193.1,228.1 L185.7,232.1 L183.9,228.1 L190.3,224.2 L188.4,221.3 L190.2,194.8Z"/>
+<path class="st" data-state="Rhode Island" d="M241.0,196.0 L244.8,196.0 L246.3,204.2 L249.0,206.7 L245.8,206.1 L243.1,211.3 L242.3,218.6 L232.5,220.4 L234.0,217.1 L234.0,196.3Z"/>
+<path class="st" data-state="New York" d="M193.9,90.8 L194.1,98.1 L192.7,104.6 L195.1,111.0 L194.4,117.7 L191.4,124.8 L193.7,134.4 L192.3,137.3 L196.4,143.1 L195.6,167.3 L195.9,170.4 L189.6,193.5 L190.2,194.8 L188.4,221.3 L190.3,224.2 L183.9,228.1 L185.7,232.1 L196.9,235.0 L199.1,232.9 L208.7,232.9 L213.5,231.7 L221.5,226.1 L222.1,230.2 L226.2,231.9 L216.6,237.1 L196.6,244.8 L188.2,246.3 L182.6,245.9 L178.5,247.7 L176.2,241.9 L179.3,231.7 L158.7,219.0 L157.5,216.5 L153.6,216.3 L148.9,210.4 L149.4,205.2 L146.3,201.1 L144.3,201.3 L141.5,196.5 L27.0,196.5 L27.0,187.1 L42.9,177.1 L45.5,172.3 L50.6,169.0 L48.6,163.1 L46.5,161.9 L44.9,152.3 L60.1,148.3 L73.7,148.5 L79.1,149.4 L84.9,153.3 L88.6,151.7 L99.9,151.9 L106.7,149.4 L114.0,143.1 L118.7,142.9 L118.8,133.3 L121.2,127.7 L115.4,123.9 L116.7,119.4 L127.1,113.5 L130.9,108.3 L143.5,96.6 L155.3,90.6 L172.9,91.6Z"/>
+<path class="st" data-state="New Jersey" d="M170.6,226.7 L179.3,231.7 L176.2,241.9 L171.9,244.2 L169.7,249.6 L176.8,252.3 L177.3,256.3 L174.2,275.2 L166.1,289.2 L160.8,293.2 L156.1,302.1 L153.7,296.3 L146.2,293.4 L136.9,285.7 L136.2,279.8 L140.0,273.6 L147.0,270.7 L147.4,268.0 L155.4,262.3 L156.7,259.2 L149.3,252.1 L149.0,247.7 L145.7,246.5 L145.4,242.5 L149.4,236.3 L147.3,232.7 L153.8,225.4 L155.3,221.5 L158.7,219.0Z"/>
+<path class="st" data-state="Pennsylvania" d="M27.0,187.7 L27.0,196.5 L141.5,196.5 L144.3,201.3 L146.3,201.1 L149.4,205.2 L148.9,210.4 L153.6,216.3 L157.5,216.5 L158.7,219.0 L155.3,221.5 L153.8,225.4 L147.3,232.7 L149.4,236.3 L145.4,242.5 L145.7,246.5 L149.0,247.7 L149.3,252.1 L156.7,259.2 L155.4,262.3 L147.4,268.0 L147.0,270.7 L140.0,273.6 L134.8,272.7 L130.4,276.5 L7.3,276.5 L7.3,197.3 L12.2,195.4 L27.0,187.1Z"/>
+<path class="assist" data-for="Rhode Island" d="M241.0,196.0 L244.8,196.0 L246.3,204.2 L249.0,206.7 L245.8,206.1 L243.1,211.3 L242.3,218.6 L232.5,220.4 L234.0,217.1 L234.0,196.3Z"/>
+        </svg>
+      </div>
+      <div class="choices hidden" id="choices"></div>
+      <div class="spellrow hidden" id="spellrow">
+        <input id="spell" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Type the capital city">
+        <button class="btn" id="check">Check</button>
+      </div>
+      <div class="letters" id="letters"></div>
+      <p class="feedback" id="feedback" aria-live="polite"></p>
+      <div class="next-row"><button class="btn ghost hidden" id="next">Next question</button></div>
+    </div>
+
+    <div id="summary" class="summary hidden">
+      <h2 id="sum-title">Trail complete!</h2>
+      <div class="big" id="sum-score"></div>
+      <p id="sum-note" style="font-weight:700;margin-top:6px"></p>
+      <div class="missed hidden" id="sum-missed"></div>
+      <div class="next-row"><button class="btn" id="again">Hike it again</button></div>
+    </div>
+  </div>
+  <footer>Round of 13 &bull; anything missed comes back at the end until it&rsquo;s right</footer>
+</div>
+
+<script>
+const DATA = [
+  ["Maine","Augusta"],["New Hampshire","Concord"],["Vermont","Montpelier"],["Massachusetts","Boston"],["Connecticut","Hartford"],["Rhode Island","Providence"],["New York","Albany"],["New Jersey","Trenton"],["Pennsylvania","Harrisburg"]
+];
+const $ = id => document.getElementById(id);
+const stateEls = {};
+document.querySelectorAll(".st").forEach(el => stateEls[el.dataset.state] = el);
+
+let mode = "find", queue = [], missed = [], score = 0, asked = 0, total = 13,
+    current = null, attempts = 0, locked = false;
+
+function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function clearMap(){ Object.values(stateEls).forEach(e => e.classList.remove("hl","dim","flash-ok","flash-no")); }
+
+function startRound(){
+  queue = mode === "spell"
+    ? shuffle([...DATA, ...DATA.map(d => [d[0], d[0], "state"])])
+    : shuffle(DATA);
+  missed = []; score = 0; asked = 0; total = queue.length;
+  $("summary").classList.add("hidden"); $("quiz-area").classList.remove("hidden");
+  $("qtot").textContent = total; $("score").textContent = 0;
+  nextQuestion();
+}
+
+function nextQuestion(){
+  if(queue.length === 0){
+    if(missed.length){ queue = shuffle(missed); missed = []; total += queue.length; $("qtot").textContent = total; }
+    else return showSummary();
+  }
+  current = queue.shift(); asked++; attempts = 0; locked = false;
+  $("qnum").textContent = asked;
+  $("feedback").textContent = ""; $("feedback").className = "feedback";
+  $("next").classList.add("hidden"); $("letters").innerHTML = "";
+  clearMap();
+  $("card").classList.toggle("mode-find", mode === "find");
+  $("choices").classList.add("hidden"); $("spellrow").classList.add("hidden");
+
+  const [state, capital] = current;
+  if(mode === "find"){
+    $("prompt").innerHTML = 'Tap <span class="word">' + state + '</span> on the map';
+  } else if(mode === "capital"){
+    stateEls[state].classList.add("hl");
+    $("prompt").innerHTML = 'What is the capital of <span class="word">' + state + '</span>?';
+    buildChoices(capital, DATA.map(d => d[1]));
+  } else {
+    stateEls[state].classList.add("hl");
+    $("prompt").innerHTML = current[2] === "state"
+      ? 'Spell this <span class="word">state\u2019s name</span>'
+      : 'Spell the capital of <span class="word">' + state + '</span>';
+    $("spellrow").classList.remove("hidden");
+    $("spell").value = ""; $("spell").disabled = false; $("check").disabled = false;
+    setTimeout(() => $("spell").focus(), 50);
+  }
+}
+
+function buildChoices(answer, pool){
+  const wrong = shuffle(pool.filter(c => c !== answer)).slice(0,3);
+  const opts = shuffle([answer, ...wrong]);
+  const box = $("choices"); box.innerHTML = ""; box.classList.remove("hidden");
+  opts.forEach(text => {
+    const b = document.createElement("button");
+    b.className = "choice"; b.textContent = text;
+    b.onclick = () => pickChoice(b, text === answer, answer);
+    box.appendChild(b);
+  });
+}
+
+function pickChoice(btn, correct, answer){
+  if(locked) return; locked = true;
+  document.querySelectorAll(".choice").forEach(b => {
+    b.disabled = true;
+    if(b.textContent === answer) b.classList.add("ok");
+  });
+  if(correct){ score++; $("score").textContent = score; say("Nice! " + praise(), true); }
+  else { btn.classList.add("no"); missed.push(current); say("It's " + answer + " — this one will come back around.", false); }
+  $("next").classList.remove("hidden"); $("next").focus();
+}
+
+function mapTap(name){
+  if(mode !== "find" || locked) return; locked = true;
+  const target = current[0];
+  if(name === target){
+    stateEls[target].classList.add("flash-ok");
+    score++; $("score").textContent = score; say("Found it! " + praise(), true);
+  } else {
+    stateEls[name].classList.add("flash-no");
+    stateEls[target].classList.add("flash-ok");
+    missed.push(current);
+    say("That was " + name + ". " + target + " is the green one — it'll come back around.", false);
+  }
+  $("next").classList.remove("hidden"); $("next").focus();
+}
+
+const norm = s => s.toLowerCase().replace(/\./g,"").replace(/\bsaint\b/g,"st").replace(/\s+/g," ").trim();
+function checkSpelling(){
+  if(locked) return;
+  const guess = $("spell").value; if(!norm(guess)) return;
+  const answer = current[1];
+  if(norm(guess) === norm(answer)){
+    locked = true; score++; $("score").textContent = score;
+    renderLetters(answer, answer);
+    say("Perfect spelling! " + praise(), true);
+    finishSpell();
+  } else {
+    attempts++;
+    renderLetters(guess, answer);
+    if(attempts >= 2){
+      locked = true; missed.push(current);
+      say("It's spelled " + answer + " — it'll come back around.", false);
+      renderLetters(answer, answer);
+      finishSpell();
+    } else {
+      say("Green letters are in the right spot. One more try!", false);
+      $("spell").select();
+    }
+  }
+}
+function finishSpell(){
+  $("spell").disabled = true; $("check").disabled = true;
+  $("next").classList.remove("hidden"); $("next").focus();
+}
+function renderLetters(guess, answer){
+  const box = $("letters"); box.innerHTML = "";
+  const g = guess, a = answer;
+  const len = Math.max(g.length, a.length);
+  for(let i = 0; i < len; i++){
+    const gc = g[i] || "", ac = a[i] || "";
+    const d = document.createElement("div");
+    if(ac === " " && gc === " "){ d.className = "lt sp"; box.appendChild(d); continue; }
+    d.className = "lt " + (gc.toLowerCase() === ac.toLowerCase() && gc !== "" ? "ok" : "no");
+    d.textContent = gc || "_";
+    box.appendChild(d);
+  }
+}
+
+const PRAISE = ["You're on the trail!","Summit ahead!","Map master!","Keep hiking!","Golden!","Trailblazer!"];
+function praise(){ return PRAISE[Math.floor(Math.random()*PRAISE.length)]; }
+function say(msg, good){
+  const f = $("feedback"); f.textContent = msg;
+  f.className = "feedback " + (good ? "good" : "bad");
+}
+
+function showSummary(){
+  $("quiz-area").classList.add("hidden");
+  $("summary").classList.remove("hidden");
+  $("sum-score").textContent = score + " / " + total;
+  const perfect = score === total;
+  $("sum-title").textContent = perfect ? "Perfect hike!" : "Trail complete!";
+  $("sum-note").textContent = perfect
+    ? "Every state, first try. Ready for the real test."
+    : "You got everything right by the end — a few needed extra tries.";
+  $("sum-missed").classList.add("hidden");
+}
+
+document.querySelectorAll(".tab").forEach(t => {
+  t.onclick = () => {
+    document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected","false"));
+    t.setAttribute("aria-selected","true");
+    mode = t.dataset.mode;
+    startRound();
+  };
+});
+Object.entries(stateEls).forEach(([name, el]) => {
+  el.addEventListener("click", () => mapTap(name));
+});
+document.querySelectorAll(".assist").forEach(p => p.addEventListener("click", () => mapTap(p.dataset.for)));
+$("next").onclick = nextQuestion;
+$("again").onclick = startRound;
+$("check").onclick = checkSpelling;
+$("spell").addEventListener("keydown", e => { if(e.key === "Enter") checkSpelling(); });
+
+startRound();
+</script>
+</body>
+</html>
