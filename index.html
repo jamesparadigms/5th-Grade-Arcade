@@ -33,6 +33,19 @@ a.game:active{transform:scale(.97)}
 .t small{color:var(--dim);font-weight:800;font-size:.82rem;line-height:1.4;display:block;margin-top:2px}
 .tag{font-size:.66rem;font-weight:800;letter-spacing:.08em;color:var(--bg);background:var(--lime);
   border-radius:999px;padding:3px 9px;flex-shrink:0}
+
+/* ===== responsive upgrade ===== */
+.group{font-family:'Fredoka',sans-serif;font-weight:600;font-size:.8rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--dim);margin:22px 4px 10px}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.tip{display:none;margin-top:10px;font-weight:800;font-size:.82rem;color:var(--cyan)}
+@media (orientation:portrait) and (max-width:600px){.tip{display:block}}
+@media (min-width:700px){
+  .wrap{max-width:1080px}
+  body{padding:36px 28px 48px}
+  h1{font-size:2.9rem}
+  .sub{font-size:1rem}
+}
 </style>
 </head>
 <body>
@@ -40,7 +53,9 @@ a.game:active{transform:scale(.97)}
   <header>
     <h1>5th Grade <span>Arcade</span></h1>
     <p class="sub">Pick a game. No timers unless you want them.</p>
+    <p class="tip">📱 Tip: turn your phone sideways for the map quizzes</p>
   </header>
+  <h2 class="group">States &amp; Capitals</h2>
   <nav class="games">
     <a class="game g1" href="northeast.html">
       <div class="emoji">🦞</div>
@@ -50,10 +65,6 @@ a.game:active{transform:scale(.97)}
     <a class="game g4" href="all-states.html">
       <div class="emoji">🦅</div>
       <div class="t"><b>All 50 States</b><small>The whole map &mdash; every state and capital</small></div>
-    </a>
-    <a class="game g1" href="50-states-study-packet.pdf">
-      <div class="emoji">🖨️</div>
-      <div class="t"><b>Printable Study Packet</b><small>Every study sheet and practice test, plus answer keys (18 pages)</small></div>
     </a>
     <a class="game g2" href="all-41.html">
       <div class="emoji">📍</div>
@@ -75,6 +86,9 @@ a.game:active{transform:scale(.97)}
       <div class="emoji">🏔️</div>
       <div class="t"><b>Western States Quiz</b><small>The first 13 &mdash; keep them fresh</small></div>
     </a>
+  </nav>
+  <h2 class="group">Times Tables</h2>
+  <nav class="games">
     <a class="game g4" href="mosaic.html">
       <div class="emoji">🎨</div>
       <div class="t"><b>Mosaic Times Tables</b><small>Restore pictures, earn gems, no clock anywhere</small></div>
@@ -82,6 +96,13 @@ a.game:active{transform:scale(.97)}
     <a class="game g3" href="blaster.html">
       <div class="emoji">🚀</div>
       <div class="t"><b>Times Table Blaster</b><small>Arcade speed mode &mdash; for tables you already know</small></div>
+    </a>
+  </nav>
+  <h2 class="group">Print</h2>
+  <nav class="games">
+    <a class="game g1" href="50-states-study-packet.pdf">
+      <div class="emoji">🖨️</div>
+      <div class="t"><b>Printable Study Packet</b><small>Every study sheet and practice test, plus answer keys (18 pages)</small></div>
     </a>
   </nav>
 </div>

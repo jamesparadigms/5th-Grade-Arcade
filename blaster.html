@@ -111,6 +111,40 @@ h1 span{color:var(--cyan);text-shadow:0 0 22px rgba(61,230,255,.5)}
 #practice .ok{color:var(--lime)}
 .err{color:var(--magenta);font-weight:700;font-size:.85rem;min-height:1.2em;margin-top:8px}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+
+/* ===== responsive upgrade ===== */
+.ov{align-items:flex-start}
+.ov .box{margin:auto}
+@media (min-width:640px) and (min-aspect-ratio:5/4){
+  #app{display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,30vw,360px);
+    grid-template-rows:var(--hud-h) var(--entry-h) minmax(0,1fr);
+    grid-template-areas:"hud hud" "sky entry" "sky pad";max-width:1200px;margin:0 auto}
+  #hud{grid-area:hud}
+  #sky{grid-area:sky}
+  #entry{grid-area:entry;border-top:none;border-left:2px solid var(--line)}
+  #pad{grid-area:pad;height:auto;border-left:2px solid var(--line);padding:10px 14px 14px;
+    grid-template-rows:repeat(4,clamp(44px,9vh,72px));align-content:center}
+}
+
+@media (min-width:640px) and (min-aspect-ratio:5/4){
+  #app{grid-template-rows:var(--hud-h) minmax(0,1fr) var(--entry-h) auto minmax(0,1fr);
+    grid-template-areas:"hud hud" "sky ." "sky entry" "sky pad" "sky .";background:var(--space2)}
+  #sky{border-right:2px solid var(--line)}
+  #entry,#pad{border-left:none}
+  #entry{padding:0 14px}
+}
+
+@media (max-width:430px){
+  #home{left:6px;padding:4px 8px;font-size:.68rem}
+  #hud{padding:0 6px 0 80px}
+  #hud .grp{gap:4px}
+  .lbl{font-size:.55rem;letter-spacing:.05em}
+  .val{font-size:.9rem}
+  .spdbtn{width:26px;height:26px;font-size:.85rem}
+  #lives{gap:3px}
+  .life{width:11px;height:11px}
+  #pause,#mute{padding:2px;font-size:1rem}
+}
 </style>
 </head>
 <body>

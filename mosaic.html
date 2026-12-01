@@ -114,6 +114,26 @@ h1 em{font-style:normal;color:var(--violet)}
 
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 @media (max-height:720px){#pad{grid-template-rows:repeat(4,40px)}#eq{font-size:1.45rem}}
+
+/* ===== responsive upgrade ===== */
+.ov{align-items:flex-start}
+.ov .box{margin:auto}
+@media (min-width:640px) and (min-aspect-ratio:5/4){
+  #app{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,34vw,400px);
+    grid-template-rows:auto minmax(0,1fr);grid-template-areas:"bar bar" "stage bench"}
+  #bar{grid-area:bar}
+  #stage{grid-area:stage}
+  #bench{grid-area:bench;border-top:none;border-left:3px solid var(--line);display:flex;
+    flex-direction:column;justify-content:center;padding:12px 18px}
+  #pad{grid-template-rows:repeat(4,clamp(40px,8vh,60px))}
+}
+@media (min-aspect-ratio:5/4) and (max-height:520px){
+  #bar{height:40px}
+  #pad{grid-template-rows:repeat(4,40px);gap:6px}
+  #ask{min-height:38px}
+  #eq{font-size:1.3rem}
+  #bench{padding:8px 12px}
+}
 </style>
 </head>
 <body>
@@ -222,7 +242,7 @@ function showPic(el, phEl, src, pic){
 }
 function sizeCanvas(){
   const stage = document.getElementById("stage");
-  const s = Math.min(stage.clientWidth-60, stage.clientHeight-40, 380);
+  const s = Math.min(stage.clientWidth-60, stage.clientHeight-40, 620);
   const wrap = document.getElementById("canvasWrap");
   wrap.style.width = Math.max(220, s)+"px"; wrap.style.height = Math.max(220, s)+"px";
 }
